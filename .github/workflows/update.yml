@@ -1,10 +1,15 @@
 name: Update official exhibitions
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update.yml'
   schedule:
     - cron: '17 21 * * *'
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -41,5 +46,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..12}; do
+            if count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.artifacts | length') && [ "$count" -eq 1 ]; then
+              echo "Pages artifact is available."
+              exit 0
+            fi
+            echo "Waiting for Pages artifact metadata (attempt $attempt/12)..."
+            sleep 5
+          done
+          echo "::error::Pages artifact metadata did not become available."
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
