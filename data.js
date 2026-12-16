@@ -825,4 +825,4 @@ window.EXHIBITIONS=[
     }
   }
 ];
-window.COLLECTION_STATUS={"checkedAt": "2026-12-16T09:29:50.767915+00:00", "sources": [{"museum": "兵庫県立美術館", "status": "取得失敗・既存情報を維持", "error": "HTTP Error 503: Service Unavailable"}, {"museum": "大阪中之島美術館", "status": "取得成功", "count": 6}, {"museum": "京都国立博物館", "status": "取得成功", "count": 27}, {"museum": "アサヒグループ大山崎山荘美術館", "status": "取得成功", "count": 3}, {"museum": "神戸市立博物館", "status": "取得成功", "count": 1}, {"museum": "京都市京セラ美術館・国立西洋美術館", "status": "手動確認分を掲載・自動更新対象外"}], "admission": {"取得成功": 8, "確認できず": 3, "取得失敗": 0}};
+window.COLLECTION_STATUS={"checkedAt": "2026-12-16T12:09:34.300151+00:00", "sources": [{"museum": "兵庫県立美術館", "status": "取得失敗・既存情報を維持", "error": "HTTP Error 503: Service Unavailable"}, {"museum": "大阪中之島美術館", "status": "取得成功", "count": 6}, {"museum": "京都国立博物館", "status": "取得成功", "count": 27}, {"museum": "アサヒグループ大山崎山荘美術館", "status": "取得成功", "count": 3}, {"museum": "神戸市立博物館", "status": "取得成功", "count": 1}, {"museum": "京都市京セラ美術館・国立西洋美術館", "status": "手動確認分を掲載・自動更新対象外"}], "admission": {"取得成功": 8, "確認できず": 3, "取得失敗": 0}};
